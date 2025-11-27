@@ -1,0 +1,23 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data:/app/data
+    environment:
+      - STATE_BACKEND=file
+      - STATE_FILE=/app/data/machine_state.json
+      - WATER_CAPACITY_ML=2000
+      - COFFEE_CAPACITY_G=500
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "4173:80"
+    depends_on:
+      - api
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    restart: unless-stopped

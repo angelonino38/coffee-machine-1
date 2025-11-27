@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "Coffee Machine",
+    "_postman_id": "6a7f8390-3c9d-4c4a-92e9-90e8d4bdff01",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["status"]
+        }
+      }
+    },
+    {
+      "name": "Espresso",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/brew/espresso",
+          "host": ["{{baseUrl}}"],
+          "path": ["brew", "espresso"]
+        }
+      }
+    },
+    {
+      "name": "Double Espresso",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/brew/double-espresso",
+          "host": ["{{baseUrl}}"],
+          "path": ["brew", "double-espresso"]
+        }
+      }
+    },
+    {
+      "name": "Americano",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/brew/americano",
+          "host": ["{{baseUrl}}"],
+          "path": ["brew", "americano"]
+        }
+      }
+    },
+    {
+      "name": "Fill Water",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount_ml\": 250\n}\n"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/fill/water",
+          "host": ["{{baseUrl}}"],
+          "path": ["fill", "water"]
+        }
+      }
+    },
+    {
+      "name": "Fill Coffee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount_g\": 20\n}\n"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/fill/coffee",
+          "host": ["{{baseUrl}}"],
+          "path": ["fill", "coffee"]
+        }
+      }
+    }
+  ]
+}
